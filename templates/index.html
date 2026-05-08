@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>FastAPI Frontend</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>FastAPI Frontend Project 🚀</h1>
+
+        <p>Frontend Connected with Backend ✅</p>
+
+        <button onclick="getMessage()">
+            Get Message
+        </button>
+
+        <button onclick="getName()">
+            Get Name
+        </button>
+
+        <button onclick="getCourse()">
+            Get Course
+        </button>
+
+        <button onclick="getStatus()">
+            Get Status
+        </button>
+
+        <div id="output"></div>
+
+    </div>
+
+    <script>
+
+        async function getMessage(){
+
+            let response = await fetch("/message")
+
+            let data = await response.json()
+
+            document.getElementById("output").innerHTML =
+                data.message
+        }
+
+
+        async function getName(){
+
+            let response = await fetch("/name")
+
+            let data = await response.json()
+
+            document.getElementById("output").innerHTML =
+                data.name
+        }
+
+
+        async function getCourse(){
+
+            let response = await fetch("/course")
+
+            let data = await response.json()
+
+            document.getElementById("output").innerHTML =
+                data.course
+        }
+
+
+        async function getStatus(){
+
+            let response = await fetch("/status")
+
+            let data = await response.json()
+
+            document.getElementById("output").innerHTML =
+                data.status
+        }
+
+    </script>
+
+</body>
+
+</html>
